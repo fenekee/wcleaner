@@ -1,0 +1,28 @@
+[package]
+name = "wcleaner"
+version = "1.0.0"
+edition = "2021"
+description = "WCleaner — Nettoyeur Windows moderne, rapide et agressif"
+
+[dependencies]
+eframe = "0.29"
+rayon = "1.10"
+walkdir = "2.5"
+winreg = "0.52"
+
+
+[dependencies.windows-sys]
+version = "0.59"
+features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_System_Threading",
+    "Win32_UI_Shell",
+    "Win32_Storage_FileSystem",
+]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
